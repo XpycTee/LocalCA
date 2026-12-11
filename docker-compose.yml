@@ -1,7 +1,6 @@
 services:
   web:
     build: .
-    command: sh start.sh
     volumes:
       - ./localca_project:/app
       - static_volume:/app/staticfiles
