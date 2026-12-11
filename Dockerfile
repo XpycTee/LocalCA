@@ -1,4 +1,15 @@
-# Use the official Python image from the Docker Hub, slim version
+# Build Python dependencies with the tools needed by source-only packages.
+FROM python:3.10-slim AS builder
+
+WORKDIR /build
+COPY requirements.txt .
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends build-essential libffi-dev \
+    && python -m pip install --upgrade pip \
+    && python -m pip install --prefix=/install --no-cache-dir -r requirements.txt \
+    && rm -rf /var/lib/apt/lists/*
+
 FROM python:3.10-slim
 
 # Set environment variables
@@ -8,11 +19,8 @@ ENV PYTHONUNBUFFERED=1
 # Set the working directory
 WORKDIR /app
 
-# Copy the requirements file into the container
-COPY requirements.txt /app/
-
-# Install dependencies
-RUN pip install --upgrade pip && pip install -r requirements.txt
+# Copy installed dependencies without the build toolchain.
+COPY --from=builder /install/ /usr/local/
 
 # Copy the entire project into the container
 COPY localca_project /app/
