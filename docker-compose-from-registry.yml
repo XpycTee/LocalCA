@@ -11,13 +11,6 @@ services:
       - CSRF_TRUSTED_ORIGINS=http://127.0.0.1,http://localhost
     networks:
       - app_network
-    command: >
-      sh -c "
-        ls -l
-        python manage.py migrate &&
-        python manage.py initadmin &&
-        python manage.py collectstatic --noinput &&
-        exec gunicorn localca_project.wsgi --bind 0.0.0.0:8000 --worker-class=gthread --threads=4"
   nginx:
     image: practicalsre/local-ca-nginx:latest
     container_name: nginx

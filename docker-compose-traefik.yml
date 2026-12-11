@@ -30,12 +30,6 @@ services:
       - CSRF_TRUSTED_ORIGINS=http://127.0.0.1,http://localhost,https://kilts-lab,https://kilts-lab/localca
     networks:
       - traefik-swarm-nw
-    command: >
-      sh -c "
-        python manage.py migrate &&
-        python manage.py initadmin &&
-        python manage.py collectstatic --noinput &&
-        exec gunicorn localca_project.wsgi --bind 0.0.0.0:8000 --worker-class=gthread --threads=4"
     labels:
       - "traefik.enable=true"
       # Router for the main application

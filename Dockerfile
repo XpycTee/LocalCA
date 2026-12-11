@@ -20,5 +20,5 @@ COPY localca_project /app/
 # Expose the port the app runs on
 EXPOSE 8000
 
-# Start the server, this is handled in docker-compose.yml
-#RUN python manage.py runserver 0.0.0.0:8000
+# Start the application
+ENTRYPOINT ["/app/start.sh"]
